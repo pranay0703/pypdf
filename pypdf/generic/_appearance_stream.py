@@ -243,8 +243,8 @@ class TextStreamAppearance(BaseStreamAppearance):
                 ))
                 current_line_words = []
                 current_line_width = 0
-        # Estimate total height.
-        estimated_total_height = font_size + (len(wrapped_lines) - 1) * leading_factor * font_size
+        # Each line needs the full font bounding box, including the last line's descenders.
+        estimated_total_height = len(wrapped_lines) * leading_factor * font_size
         if estimated_total_height > field_height:
             # Text overflows height; Retry with smaller font size.
             new_font_size = font_size - font_size_step

@@ -76,6 +76,15 @@ def test_comb() -> None:
     ) in appearance_stream.get_data()
 
 
+@pytest.mark.parametrize(("height", "expected_size"), [(26, 11.2), (27.744, 12)])
+def test_multiline_auto_size_includes_descenders(height: float, expected_size: float) -> None:
+    # Two lines of Helvetica at 12 pt need 2 * (931 + 225) * 12 / 1000 = 27.744 pt.
+    layout = BaseStreamConfig(rectangle=RectangleObject((0, 0, 200, height)))
+    data = TextStreamAppearance(layout, "g\npy", is_multiline=True).get_data()
+    assert f"/Helv {expected_size} Tf".encode() in data
+    assert b"(py) Tj" in data
+
+
 def test_scale_text() -> None:
     layout=BaseStreamConfig(rectangle=RectangleObject((0, 0, 9.1, 55.4)))
     font_size = 10.1
